@@ -446,28 +446,31 @@
                 <div class="exp-date">Oct 2018 – Present</div>
             </div>
             <div class="exp-description">
-                <h3 class="exp-phase">OCI — Agent Workflow Runtime &amp; Scaling (Sep 2026 – Present)</h3>
+                <h3 class="exp-phase">OCI — AI Agent Platform (Sep 2026 – Present)</h3>
+                <p>The platform runs AI agent jobs for many projects on shared Kubernetes workers. My work is making it scale: faster, leaner, and tunable.</p>
                 <ul>
-                    <li><strong>Workflow discovery latency.</strong> Implemented non-blocking queue discovery with a bounded probe budget, removing per-project blocking waits from the scan path. Compared alternatives in controlled multi-project tests; the mitigation is merged, with production latency acceptance tracked separately.</li>
-                    <li><strong>Worker memory.</strong> Fixed private-agent state lifetimes by constructing graphs and memory stores per call rather than sharing them across jobs. Used the library’s public checkpoint-durability option to reduce retained intermediate state, with regression coverage through the actual invocation paths.</li>
-                    <li><strong>Configurable capacity.</strong> Built project-level worker and resource overrides, automatic derivation of dependent database-session and namespace budgets, and validation of undersized explicit settings. Preserved last-applied configuration during transient storage failures and tested restoration to defaults.</li>
-                    <li><strong>Repeatable scaling.</strong> Exercised create, resize, upgrade, restart, and restore-default scenarios in local Kubernetes and integration environments. Consolidated operator scripts and a reusable agent skill around the same configuration parser and plan/apply workflow.</li>
-                    <li><strong>Checkpoint and event storage.</strong> Implemented on-demand retention controls and bounded large-object space reclamation, including index maintenance and concurrent-writer tests. Targets burst-delete quota pressure; steady-state storage growth is a separate problem.</li>
-                    <li><strong>Performance visibility.</strong> Built a shared performance and utilization dashboard with project-level discovery, resource views, job/waiting drill-down, and explicit unknown/no-data states.</li>
-                    <li><strong>Tier 2 knowledge and evaluation.</strong> Prepared a support-agent knowledge corpus and compared keyword, vector, hybrid, hierarchical, and graph retrieval through a common agent loop. Used held-out incident questions and failure analysis to separate retrieval misses from evidence gaps; the work is an offline prototype/evaluation, not a deployed support agent.</li>
+                    <li><strong>Job pickup wait cut from 12 s to 0.6 s.</strong> New jobs waited while the service checked each project’s queue one at a time. I made the check non-blocking with a fixed time budget. In a 53-project controlled test the median wait fell from 12 s to 0.6 s and the 95th percentile from 30 s to 1 s. The change is merged; production measurement is tracked separately.</li>
+                    <li><strong>Memory growth fixed.</strong> Worker memory kept growing because agent state was shared across jobs and saved at every step. Each job now owns its state and saves it once at the end. In a 25-step test run, saved state dropped from 22 MB to under 1 MB (53 saves down to 1), with regression tests that run the real job path.</li>
+                    <li><strong>Capacity operators can tune.</strong> Added per-project worker and resource settings. Dependent limits, such as database sessions, are derived automatically, too-small values are rejected, and the last good configuration is kept if storage is briefly unavailable.</li>
+                    <li><strong>Scaling tested end to end.</strong> Ran create, resize, upgrade, restart, and restore-defaults scenarios on a local Kubernetes cluster and in integration environments, and packaged the steps into operator scripts with a preview-then-apply flow.</li>
+                    <li><strong>Storage cleanup.</strong> Added on-demand cleanup of old job history and bounded reclaiming of the freed database space, tested with concurrent writers. This relieves quota pressure after large deletes; steady growth is a separate problem.</li>
+                    <li><strong>Visibility.</strong> Built a shared dashboard showing each project’s resource use and its running and waiting jobs, with explicit “no data” states.</li>
+                    <li><strong>Support-agent search, measured.</strong> Prepared a knowledge base for a support agent and compared five search methods (keyword, vector, hybrid, hierarchical, graph) on incident questions the system had not seen. The analysis separated search failures from missing documentation. This is an offline evaluation, not a deployed agent.</li>
                 </ul>
-                <h3 class="exp-phase">Database AI — Metadata Retrieval &amp; Agent Evaluation (Feb 2026 – Aug 2026)</h3>
+                <h3 class="exp-phase">Database AI — Natural-Language Query (Feb 2026 – Aug 2026)</h3>
+                <p>Letting people and AI agents ask a database questions in plain English.</p>
                 <ul>
-                    <li><strong>Agent-facing discovery.</strong> Developed and validated service APIs and retrieval workflows mapping natural-language intent to schema, table, and column metadata, with metadata-annotation lifecycle and contract tests.</li>
-                    <li><strong>Cross-source execution prototype.</strong> Connected semantic discovery to SQL generation and Spark-orchestrated execution across Oracle Database and Apache Iceberg. Verified a cross-source join through query-plan scans and an end-to-end demo.</li>
-                    <li><strong>Reproducible experiments.</strong> Built benchmark and handoff workflows comparing retrieval quality, client-token usage, latency, and cost across metadata and model configurations. Produced setup guides, smoke checks, and result reports so colleagues could rerun experiments.</li>
+                    <li><strong>Finding the right data.</strong> Built and tested service APIs that map a plain-English question to the relevant schemas, tables, and columns, including the workflow for maintaining table descriptions.</li>
+                    <li><strong>Ask in English, query two systems.</strong> A prototype connects that lookup to SQL generation and runs the query across Oracle Database and Apache Iceberg via Spark; verified an end-to-end cross-system join.</li>
+                    <li><strong>Repeatable experiments.</strong> Built benchmarks comparing answer quality, token use, latency, and cost across configurations, with setup guides and smoke checks so colleagues could rerun them.</li>
                 </ul>
-                <h3 class="exp-phase">MySQL HeatWave AutoML/GenAI — Distributed ML Runtime (Oct 2018 – Jan 2026)</h3>
+                <h3 class="exp-phase">MySQL HeatWave — AutoML/GenAI Runtime (Oct 2018 – Jan 2026)</h3>
+                <p>HeatWave AutoML and GenAI let users train and run models with SQL. I was one of the two engineers who started the effort, and built the runtime underneath it on top of MySQL HeatWave from scratch, solving the problems below along the way.</p>
                 <ul>
-                    <li><strong>Research to product.</strong> Helped productize the HeatWave ML research prototype, connecting SQL AutoML/GenAI jobs to a Python/Dask execution backend as the service evolved into production.</li>
-                    <li><strong>Concurrency and lifecycle.</strong> Built multi-process request handling, semaphore/shared-state coordination, and process cleanup for 100+ node execution. Hardened cancellation, recovery, elastic workers, cluster-health monitoring, and signal-safe shutdown.</li>
-                    <li><strong>Memory efficiency.</strong> Reduced idle memory footprint from approximately 9 GB to 3 GB by resolving workload contention and reworking out-of-memory handling, eliminating recurring OOM failures in the affected workload.</li>
-                    <li><strong>Secure distributed execution.</strong> Implemented database-to-driver TLS, encrypted worker communication and worker-to-worker mTLS, certificate/CRL hardening, and OpenSSL 3.0 / TLS 1.3 upgrades.</li>
+                    <li><strong>From zero to product.</strong> Took the system from a research prototype to a shipped product: SQL commands start AutoML and GenAI jobs on a Python/Dask cluster.</li>
+                    <li><strong>Reliable at 100+ nodes.</strong> Built the handling of concurrent requests, job cancellation, failure recovery, workers that scale up and down, cluster health monitoring, and clean shutdown.</li>
+                    <li><strong>Idle memory cut from about 9 GB to 3 GB.</strong> Resolved contention between workloads and reworked out-of-memory handling, ending recurring crashes in the affected workload.</li>
+                    <li><strong>Encrypted cluster traffic.</strong> Added TLS between the database and the ML service and mutual TLS between workers, with certificate revocation checks; upgraded to OpenSSL 3.0 and TLS 1.3.</li>
                 </ul>
             </div>
         </div>
