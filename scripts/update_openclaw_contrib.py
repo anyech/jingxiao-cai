@@ -26,6 +26,7 @@ BLOG_COORDINATOR = REPO_ROOT.parent / "jingxiao-cai-blog" / "scripts" / "sync-op
 GITHUB_REPO = "openclaw/openclaw"
 GITHUB_AUTHOR = "anyech"
 CONTRIBUTORS_URL = "https://openclaws.io/contributors/"
+MERGED_PRS_URL = f"https://github.com/{GITHUB_REPO}/pulls?q=is%3Apr+author%3A{GITHUB_AUTHOR}+is%3Amerged"
 SITE_URL = "https://anyech.github.io/jingxiao-cai/"
 LIVE_VERIFY_TIMEOUT_SECONDS = 120
 LIVE_VERIFY_INTERVAL_SECONDS = 10
@@ -147,7 +148,10 @@ def build_section(prs: list[dict[str, str | int]]) -> str:
     selected_intro = "selected PR" if len(selected) == 1 else "selected PRs"
     selected_links = ", ".join(pr_link(pr) for pr in selected)
     if len(prs) > len(selected):
-        selected_links += f", and {len(prs) - len(selected)} more"
+        selected_links += (
+            f', and <a href="{MERGED_PRS_URL}" target="_blank" style="color: var(--primary);">'
+            f"{len(prs) - len(selected)} more</a>"
+        )
 
     return f'''
     <section class="container">
