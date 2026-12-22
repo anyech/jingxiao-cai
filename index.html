@@ -3,19 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jingxiao Cai, Ph.D. | Distributed AI Runtime &amp; Backend Systems</title>
-    <meta name="description" content="Jingxiao Cai, Ph.D. — Principal engineer building AI execution systems: agent workflow scaling, resource-efficient runtimes, metadata retrieval, and reproducible evaluation.">
+    <title>Jingxiao Cai, Ph.D. | Distributed ML Runtime &amp; AI Agent Platforms</title>
+    <meta name="description" content="Jingxiao Cai, Ph.D. — Principal engineer building distributed systems that run ML jobs and AI agents: job cancellation, failure recovery, and memory efficiency on 100+ node clusters.">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="google-site-verification" content="ldyJIS_0pM696yDpK1lNXgneHDhpHVJyXI4lBWb6ZP8">
     <link rel="canonical" href="https://anyech.github.io/jingxiao-cai/">
     <meta property="og:type" content="profile">
-    <meta property="og:title" content="Jingxiao Cai, Ph.D. | Distributed AI Runtime &amp; Backend Systems">
-    <meta property="og:description" content="Principal engineer building AI execution systems: agent workflow scaling, resource-efficient runtimes, metadata retrieval, and reproducible evaluation.">
+    <meta property="og:title" content="Jingxiao Cai, Ph.D. | Distributed ML Runtime &amp; AI Agent Platforms">
+    <meta property="og:description" content="Principal engineer building distributed systems that run ML jobs and AI agents: job cancellation, failure recovery, and memory efficiency on 100+ node clusters.">
     <meta property="og:url" content="https://anyech.github.io/jingxiao-cai/">
     <meta property="og:site_name" content="Jingxiao Cai">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Jingxiao Cai, Ph.D. | Distributed AI Runtime &amp; Backend Systems">
-    <meta name="twitter:description" content="Principal engineer building AI execution systems: agent workflow scaling, resource-efficient runtimes, metadata retrieval, and reproducible evaluation.">
+    <meta name="twitter:title" content="Jingxiao Cai, Ph.D. | Distributed ML Runtime &amp; AI Agent Platforms">
+    <meta name="twitter:description" content="Principal engineer building distributed systems that run ML jobs and AI agents: job cancellation, failure recovery, and memory efficiency on 100+ node clusters.">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -24,7 +24,7 @@
       "honorificSuffix": "Ph.D.",
       "url": "https://anyech.github.io/jingxiao-cai/",
       "jobTitle": "Principal Member of Technical Staff (Principal Engineer)",
-      "description": "Principal engineer building AI execution systems: agent workflow scaling, resource-efficient runtimes, metadata retrieval, and reproducible evaluation.",
+      "description": "Principal engineer building distributed systems that run ML jobs and AI agents: job cancellation, failure recovery, and memory efficiency on 100+ node clusters.",
       "worksFor": {
         "@type": "Organization",
         "name": "Oracle"
@@ -48,8 +48,6 @@
       "knowsAbout": [
         "Distributed systems",
         "Distributed ML runtime systems",
-        "Agent-facing metadata retrieval",
-        "Semantic metadata discovery",
         "Dask",
         "Backend execution runtime",
         "Worker/process lifecycle",
@@ -59,8 +57,7 @@
         "Sensor fusion",
         "Low-latency systems",
         "Production root-cause analysis",
-        "Secure distributed transport",
-        "CUDA/RAPIDS evaluation"
+        "Secure distributed transport"
       ]
     }
     </script>
@@ -386,6 +383,7 @@
                 gap: 0.25rem;
             }
         }
+        .about p + p { margin-top: 0.9rem; }
     </style>
 </head>
 <body>
@@ -395,7 +393,7 @@
                 <div class="avatar">JC</div>
                 <div class="hero-content">
                     <h1>Jingxiao Cai, Ph.D.</h1>
-                    <div class="title">Principal Engineer, Distributed AI Runtime &amp; Backend Systems</div>
+                    <div class="title">Principal Engineer | Distributed ML Runtime &amp; AI Agent Platforms | Python, C++</div>
                     <div class="location">📍 Fremont, CA (San Francisco Bay Area)</div>
                     <div class="links">
                         <a href="https://www.linkedin.com/in/jingxiaocai/" target="_blank">LinkedIn</a>
@@ -413,25 +411,16 @@
         <h2>About</h2>
         <div class="about">
             <p>
-                I make large AI and ML systems faster, leaner, and easier to operate. At Oracle I was one of the two engineers who started the runtime behind MySQL HeatWave AutoML, and took it from a research prototype to a product that now runs on OCI, AWS, and Azure. I then worked on asking databases questions in plain English, and today I work on scaling an AI agent platform on OCI. Outside of work I contribute to OpenClaw, an open-source AI agent platform; the merged pull requests are listed under Open Source below. My research includes a VLDB paper on AutoML and a granted patent on ML data sampling.
+                I build distributed systems that run machine learning jobs and AI agents. I focus on what happens when a job is cancelled, a worker fails, or several workloads compete for memory.
+            </p>
+            <p>
+                At Oracle, I was one of two engineers who started the runtime behind MySQL HeatWave AutoML. We took it from a research prototype to a product that now runs on OCI, AWS, and Azure. Today I work on scaling an AI agent platform on shared Kubernetes workers at OCI. Outside Oracle, I contribute to OpenClaw, an open-source AI agent platform.
+            </p>
+            <p>
+                I co-authored a VLDB paper on AutoML and am first inventor on a granted patent for sampling ML training data.
             </p>
         </div>
     </section>
-
-    <section class="container">
-        <h2>Selected Highlights</h2>
-        <div class="skills-grid">
-            <span class="skill-tag">Dask-based distributed ML runtime</span>
-            <span class="skill-tag">Agent workflow scaling &amp; metadata discovery</span>
-            <span class="skill-tag">SQL-to-backend-runtime execution paths</span>
-            <span class="skill-tag">Secure transport / mTLS / certificate hardening</span>
-            <span class="skill-tag">Worker lifecycle, abort/recovery &amp; elasticity</span>
-            <span class="skill-tag">Large-cluster reliability &amp; root-cause analysis</span>
-            <span class="skill-tag">OpenClaw upstream contributor</span>
-            <span class="skill-tag">VLDB AutoML publication + granted ML patent</span>
-        </div>
-    </section>
-
 
     <section class="container">
         <h2>Experience</h2>
@@ -439,7 +428,8 @@
         <div class="experience-item">
             <div class="exp-header">
                 <div>
-                    <div class="exp-title">Principal Member of Technical Staff (Principal Engineer)</div>
+                    <div class="exp-title">Principal Member of Technical Staff (Dec 2020 – Present)</div>
+                    <div class="exp-title">Senior Member of Technical Staff (Oct 2018 – Dec 2020)</div>
                     <div class="exp-company">Oracle</div>
                     <div class="exp-location">Redwood City, CA</div>
                 </div>
@@ -449,13 +439,10 @@
                 <h3 class="exp-phase">OCI — AI Agent Platform (Sep 2026 – Present)</h3>
                 <p>The platform runs AI agent jobs for many projects on shared Kubernetes workers. My work is making it scale: faster, leaner, and tunable.</p>
                 <ul>
-                    <li><strong>Job pickup wait cut from 12 s to 0.6 s.</strong> New jobs waited while the service checked each project’s queue one at a time. I made the check non-blocking with a fixed time budget. In a 53-project controlled test the median wait fell from 12 s to 0.6 s and the 95th percentile from 30 s to 1 s. The change is merged; production measurement is tracked separately.</li>
+                    <li><strong>Job pickup wait cut from 12 s to 0.6 s.</strong> New jobs waited while the service checked each project’s queue one at a time. I made the check non-blocking with a fixed time budget. In a 53-project controlled test the median wait fell from 12 s to 0.6 s and the 95th percentile from 30 s to 1 s.</li>
                     <li><strong>Memory growth fixed.</strong> Worker memory kept growing because agent state was shared across jobs and saved at every step. Each job now owns its state and saves it once at the end. In a 25-step test run, saved state dropped from 22 MB to under 1 MB (53 saves down to 1), with regression tests that run the real job path.</li>
                     <li><strong>Capacity operators can tune.</strong> Added per-project worker and resource settings. Dependent limits, such as database sessions, are derived automatically, too-small values are rejected, and the last good configuration is kept if storage is briefly unavailable.</li>
-                    <li><strong>Scaling tested end to end.</strong> Ran create, resize, upgrade, restart, and restore-defaults scenarios on a local Kubernetes cluster and in integration environments, and packaged the steps into operator scripts with a preview-then-apply flow.</li>
-                    <li><strong>Storage cleanup.</strong> Added on-demand cleanup of old job history and bounded reclaiming of the freed database space, tested with concurrent writers. This relieves quota pressure after large deletes; steady growth is a separate problem.</li>
-                    <li><strong>Visibility.</strong> Built a shared dashboard showing each project’s resource use and its running and waiting jobs, with explicit “no data” states.</li>
-                    <li><strong>Tested before building: search for a support agent.</strong> Prepared a knowledge base for a support agent and compared plain keyword search with four more complex methods (vector, hybrid, hierarchical, graph) on 120 incident questions the system had not seen, three runs each. None of the complex methods clearly beat keyword search, and the analysis separated search failures from missing documentation. This is an offline evaluation, not a deployed agent.</li>
+                    <li><strong>Tested before building: search for a support agent.</strong> Prepared a knowledge base for a support agent and compared plain keyword search with four more complex methods (vector, hybrid, hierarchical, graph) on 120 incident questions the system had not seen, three runs each. None of the complex methods clearly beat keyword search. This was an offline evaluation.</li>
                 </ul>
                 <h3 class="exp-phase">Database AI — Natural-Language Query (Feb 2026 – Aug 2026)</h3>
                 <p>Letting people and AI agents ask a database questions in plain English.</p>
@@ -478,7 +465,7 @@
         <div class="experience-item">
             <div class="exp-header">
                 <div>
-                    <div class="exp-title">Data Scientist → Senior Statistical Analyst</div>
+                    <div class="exp-title">Senior Statistical Analyst → Data Scientist</div>
                     <div class="exp-company">Walmart</div>
                     <div class="exp-location">Bentonville, AR</div>
                 </div>
@@ -487,7 +474,6 @@
             <div class="exp-description">
                 <ul>
                     <li>Built talent recommendation engine using Random Forest to optimize hiring for Store/Assistant Managers, reducing vacancy impact.</li>
-                    <li>Created internal wiki on data science techniques (RegEx, imputation, Linux scripting).</li>
                 </ul>
             </div>
         </div>
@@ -533,18 +519,18 @@
     <section class="container">
         <h2>Skills</h2>
         <div class="skills-grid">
-            <span class="skill-tag">Distributed Systems Architecture</span>
-            <span class="skill-tag">Distributed ML Runtime Systems</span>
-            <span class="skill-tag">Backend Execution Runtime</span>
-            <span class="skill-tag">Radar &amp; Sensor Fusion</span>
-            <span class="skill-tag">C++</span>
             <span class="skill-tag">Python</span>
+            <span class="skill-tag">C++</span>
             <span class="skill-tag">SQL</span>
-            <span class="skill-tag">Concurrency &amp; Process Isolation</span>
-            <span class="skill-tag">Secure Protocol Design</span>
-            <span class="skill-tag">FedRAMP/FIPS-aware Secure Runtime Work</span>
             <span class="skill-tag">Dask</span>
-            <span class="skill-tag">CUDA/RAPIDS evaluation</span>
+            <span class="skill-tag">Distributed systems</span>
+            <span class="skill-tag">Distributed ML runtimes</span>
+            <span class="skill-tag">Concurrency</span>
+            <span class="skill-tag">Failure recovery</span>
+            <span class="skill-tag">Performance tuning</span>
+            <span class="skill-tag">TLS / mTLS</span>
+            <span class="skill-tag">LLM agents &amp; evaluation</span>
+            <span class="skill-tag">Radar &amp; sensor fusion</span>
         </div>
     </section>
 
@@ -570,7 +556,7 @@
         
         <div class="pub-item">
             <div class="pub-title">Oracle AutoML: A Fast and Predictive AutoML Pipeline</div>
-            <div class="pub-authors">A Yakovlev, HF Moghadam, A Moharrer, J Cai, N Chavoshi, V Varadarajan, SR Agrawal, T Karnagel, S Jinturkar, N Agarwal</div>
+            <div class="pub-authors">A Yakovlev, HF Moghadam, A Moharrer, J Cai, N Chavoshi, V Varadarajan, SR Agrawal, S Idicula, T Karnagel, S Jinturkar, N Agarwal</div>
             <div class="pub-venue">Proceedings of the VLDB Endowment, Vol 13, No 12, pp. 3166-3180, Aug 2020</div>
         </div>
         
@@ -649,9 +635,6 @@
     <footer>
         <div class="container">
             <p>© 2026 Jingxiao Cai. Built with care.</p>
-            <p style="margin-top: 0.5rem; font-size: 0.85rem;">
-                <a href="https://uscreditcards101.com" target="_blank" style="color: var(--text-light);">uscreditcards101.com</a> — Co-founded (2016-2017), author: chanye. Daily emails still running!
-            </p>
         </div>
     </footer>
 </body>
