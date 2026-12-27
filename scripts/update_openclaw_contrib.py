@@ -35,6 +35,7 @@ LIVE_VERIFY_INTERVAL_SECONDS = 10
 # stop automatic publishing and request review instead of falling back to raw
 # GitHub titles on the public personal site.
 KNOWN_SCOPE = {
+    231858: "preserving voice note transcripts when earlier messages mention a skill",
     220043: "post-commit index reset timeout fix for large Git backups",
     185774: "ChatGPT tool continuations omit unverifiable reasoning replay",
     164808: "start-relative recovery allowances for model retries and fallbacks",
