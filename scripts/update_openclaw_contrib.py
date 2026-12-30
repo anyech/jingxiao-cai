@@ -35,6 +35,7 @@ LIVE_VERIFY_INTERVAL_SECONDS = 10
 # stop automatic publishing and request review instead of falling back to raw
 # GitHub titles on the public personal site.
 KNOWN_SCOPE = {
+    231788: "avoiding unnecessary memory index updates when excluded sessions have nothing to remove",
     235501: "restoring Discord speech transcription when recording starts automatically",
     231858: "preserving voice note transcripts when earlier messages mention a skill",
     220043: "post-commit index reset timeout fix for large Git backups",
