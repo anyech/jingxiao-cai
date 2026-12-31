@@ -35,6 +35,8 @@ LIVE_VERIFY_INTERVAL_SECONDS = 10
 # stop automatic publishing and request review instead of falling back to raw
 # GitHub titles on the public personal site.
 KNOWN_SCOPE = {
+    219091: "letting Ask OpenClaw recheck a verified model after setup releases its runtime",
+    236946: "keeping forwarded background replies in the destination thread",
     231788: "avoiding unnecessary memory index updates when excluded sessions have nothing to remove",
     235501: "restoring Discord speech transcription when recording starts automatically",
     231858: "preserving voice note transcripts when earlier messages mention a skill",
